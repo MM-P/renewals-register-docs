@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Renewals Register: user guide</title><style>body{font:16px/1.6 system-ui,sans-serif;max-width:44rem;margin:0 auto;padding:1rem;color:#172b31}nav a{margin-right:1.2rem}a{color:#1d6f7d}table{border-collapse:collapse}td,th{border:1px solid #ccd;padding:.4rem .6rem;text-align:left;vertical-align:top}</style></head><body>
+<nav><a href="index.html">User guide</a> <a href="privacy.html">Privacy policy</a> <a href="support.html">Support</a></nav>
+<h1>Renewals Register: user guide</h1>
+<h2>What it does</h2>
+<p>Renewals Register keeps a list of things that end or renew: contracts, subscriptions, licenses, certificates, domains, insurance and others. For each one it calculates the <strong>last day to cancel</strong> (end date minus notice period) and creates a Jira work item ahead of that day, one for each renewal cycle. An item added after that day still gets a work item, with a note that the day has passed, unless it ended more than 7 days ago.</p>
+<h2>Set up (Jira administrator)</h2>
+<ol>
+<li>Install the app, then open <strong>Apps &gt; Renewals Register</strong>.</li>
+<li>Choose <strong>Settings</strong>.</li>
+<li>Choose the <strong>Jira project</strong> for the work items. This project also controls access (see Permissions). It must be a <strong>software</strong> or <strong>business</strong> project: service projects are refused, because their customers could see the register. A company-managed project is also refused if its permission to browse or create depends on the reporter, the assignee or a user or group field.</li>
+<li>Optionally choose the <strong>work type</strong>, the default number of days before the last day to cancel (30), the default currency and the time zone.</li>
+<li>Choose <strong>Save</strong>. If the app says it can&#39;t create, edit and comment on work items in the project, give the app access in the project settings or choose another project.</li>
+</ol>
+<h2>Permissions</h2>
+<table>
+<thead>
+<tr>
+<th>Jira permission in the chosen project</th>
+<th>In the register</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Browse projects</td>
+<td>See all items, including costs and history, and export them</td>
+</tr>
+<tr>
+<td>Browse projects <strong>and</strong> Create work items</td>
+<td>Also add, edit, renew, cancel, delete, import and check now</td>
+</tr>
+<tr>
+<td>Jira administrator (global permission)</td>
+<td>Change settings</td>
+</tr>
+</tbody></table>
+<p>Everyone with Browse projects sees the costs. Check who has this permission before you choose the project.</p>
+<p><strong>Important:</strong> the app checks the project&#39;s permission setup only when you save Settings. It does not detect later changes. After you change the project&#39;s permissions or permission scheme, open Settings and save again.</p>
+<p>If the license for the app is not active, the register is read-only and no work items are created or updated.</p>
+<h2>Add an item</h2>
+<p>Choose <strong>Add item</strong>. <strong>Name</strong> and <strong>End date</strong> are required. Dates use the format YYYY-MM-DD.</p>
+<ul>
+<li><strong>Notice period (days):</strong> how many days before the end date you must cancel. Enter 0 if there is none.</li>
+<li><strong>Create the work item:</strong> how many days before the last day to cancel (1 to 365).</li>
+<li><strong>Owner:</strong> the work item is assigned to this person, if your project allows it.</li>
+<li><strong>Cost, currency, vendor, notes, auto-renews:</strong> optional. They are copied to the work item when it is created. Later changes to the name, vendor, cost, owner or notes are not copied.</li>
+</ul>
+<h2>Statuses</h2>
+<ul>
+<li><strong>OK:</strong> nothing to do yet.</li>
+<li><strong>Decide now:</strong> the reminder period has started.</li>
+<li><strong>Notice passed:</strong> the last day to cancel is behind you.</li>
+<li><strong>Ended:</strong> the end date is behind you.</li>
+<li><strong>Cancelled:</strong> you marked the item as cancelled. No work items are created.</li>
+</ul>
+<h2>Work items</h2>
+<p>The app checks the register once a day. <strong>Check now</strong> runs the same check immediately. It creates one work item per renewal cycle, with the label <code>renewals-register</code>. No work item is created for an item that ended more than 7 days ago. If your project hides the due date or label field, or the owner cannot be assigned, the work item is created without it.</p>
+<p>If the last day to cancel changes within the same cycle (you move the end date earlier or change the notice period), the next check updates the title and due date of the work item and adds a comment. Cancelled items are not updated. If you choose another project in Settings, work items in the old project are no longer updated. If you move the end date later, or use <strong>Renew</strong>, the old work item is not changed: a new cycle starts and can get its own work item.</p>
+<p>Marking an item as cancelled, renewing it or deleting it does not close its work item in Jira.</p>
+<h2>Renew, cancel, delete</h2>
+<ul>
+<li><strong>Renew:</strong> enter the new end date (one year later is suggested) and, if needed, the new cost.</li>
+<li><strong>Mark as cancelled:</strong> keeps the item and its history.</li>
+<li><strong>Delete:</strong> removes the item and its history permanently. Work items in Jira stay.</li>
+</ul>
+<h2>Import</h2>
+<p>Choose <strong>Import</strong> and paste cells from Excel or Google Sheets, including the header row. &quot;Name&quot; and &quot;End date&quot; are required. You can also use Type, Vendor, Notice days, Remind days, Cost, Currency, Auto-renews and Notes. Up to 200 rows at a time. If your dates use slashes, choose month first or day first. Choose <strong>Check rows</strong>, review the result, then import.</p>
+<h2>Closed accounts</h2>
+<p>When an Atlassian account is closed, the app removes it from item owners and from the history, which then shows &quot;Former user&quot;. This happens after the next account report, which is sent every 7 days.</p>
+<h2>Export</h2>
+<p>Choose <strong>Export</strong> to download a CSV file or copy the text. The file does not include owners or history, and Import does not read owners.</p>
+<h2 id="problems">Problems</h2>
+<ul>
+<li><strong>&quot;You can&#39;t see this register&quot;:</strong> ask for access to the project chosen in Settings.</li>
+<li><strong>The project was deleted:</strong> a Jira administrator chooses another one in Settings.</li>
+<li><strong>&quot;Some work items could not be created or updated&quot;:</strong> the message names the item and Jira&#39;s reason. The next check tries again.</li>
+<li><strong>A work item shows &quot;(not found)&quot;:</strong> it was deleted in Jira, or the app cannot see it. Its deadline is not updated. Check the work item and the app&#39;s access to the project.</li>
+<li><strong>&quot;Someone else changed this item&quot;:</strong> close the window, check the new values and try again.</li>
+</ul>
+<h2>Support</h2>
+<p>Email <a href="mailto:biuro@cpulab.pl">biuro@cpulab.pl</a>, or see the <a href="support.html">support page</a>.</p>
+</body></html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Renewals Register: privacy policy</title><style>body{font:16px/1.6 system-ui,sans-serif;max-width:44rem;margin:0 auto;padding:1rem;color:#172b31}nav a{margin-right:1.2rem}a{color:#1d6f7d}table{border-collapse:collapse}td,th{border:1px solid #ccd;padding:.4rem .6rem;text-align:left;vertical-align:top}</style></head><body>
+<nav><a href="index.html">User guide</a> <a href="privacy.html">Privacy policy</a> <a href="support.html">Support</a></nav>
+<h1>Privacy policy: Renewals Register for Jira</h1>
+<p>Last updated: [DATE]<br>Provider: [LEGAL NAME], [ADDRESS], [TAX OR REGISTRATION NUMBER] (&quot;we&quot;)<br>Contact: <a href="mailto:biuro@cpulab.pl">biuro@cpulab.pl</a></p>
+<p>We, not Atlassian, are responsible for this policy and for the app.</p>
+<h2>Where data is stored</h2>
+<p>The app runs on Atlassian Forge. The data it keeps is stored in Atlassian&#39;s Forge storage, linked to your Jira site. We run no servers of our own, and the app sends no data to any service outside Atlassian. It has no analytics or advertising.</p>
+<h2>What the app stores</h2>
+<ul>
+<li><strong>Register items:</strong> name, type, vendor, end date, notice period, reminder setting, cost, currency, auto-renewal flag, notes, cancelled flag and the key and project of the related Jira work item.</li>
+<li><strong>People:</strong> the Atlassian account ID of an item&#39;s owner and of the users who changed an item. The app does not store names or email addresses. Jira shows names from the account ID.</li>
+<li><strong>History:</strong> up to 50 entries per item: time, account ID and a description of the change, which can include old and new values.</li>
+<li><strong>Settings and status:</strong> the chosen Jira project (ID, key, name), work type, lead time, currency, time zone, the result of the last check, the date of the last account report and technical markers that stop duplicate work items.</li>
+</ul>
+<p>Free text fields can contain any information you type. Do not enter passwords, license keys or sensitive personal data.</p>
+<h2>What the app writes to Jira</h2>
+<p>In the project you choose, it creates and updates work items and adds comments. They can contain the item name, dates, vendor, cost, notes and owner as assignee. Jira&#39;s permissions and retention apply to them.</p>
+<h2>What the app reads from Jira</h2>
+<p>Your permissions, the list of projects and their work types (for Settings), and work items with the app&#39;s own label (to avoid duplicates). When an administrator saves the settings, the app also reads the type of the chosen project and, for company-managed projects, its permission scheme, to refuse projects that would open the register to everyone. The app uses the scopes <code>storage:app</code>, <code>read:jira-work</code>, <code>write:jira-work</code> and <code>report:personal-data</code>.</p>
+<h2>Reports about accounts</h2>
+<p>Atlassian requires apps to report which accounts they store. Every 7 days the app sends Atlassian the stored account IDs and, for each, a date showing since when it may have been stored. When Atlassian answers that an account was closed, the app removes its ID from item owners and from the history, which then shows &quot;Former user&quot;. Text that people typed, and work items in Jira, are not changed by this.</p>
+<h2>Logs</h2>
+<p>The app writes counts from the daily check and the account report to Forge logs. Atlassian&#39;s platform can also record technical errors, which can include error messages. We use logs only to find and fix faults.</p>
+<h2>Sharing</h2>
+<p>We do not sell or share your data. Atlassian processes it as the platform provider, under its own terms.</p>
+<h2>Retention and deletion</h2>
+<p>Data stays until you delete it. Deleting an item deletes its history. IDs of closed Atlassian accounts are removed after the next account report. Exported CSV files are on your device and under your control. After the app is uninstalled, Atlassian&#39;s documentation describes a period of 28 days in which the stored data can still be recovered. Permanent deletion follows Atlassian&#39;s own retention schedule.</p>
+<h2>Your rights</h2>
+<p>If the GDPR applies to you, you may ask to access, correct, delete or restrict your personal data, or object to its processing. Your organization controls the register, so ask your Jira administrator first. You can also write to <a href="mailto:biuro@cpulab.pl">biuro@cpulab.pl</a> or complain to a data protection authority.</p>
+<h2>Changes</h2>
+<p>We will publish changes here and update the date above.</p>
+</body></html>
