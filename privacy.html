@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Renewals Register: privacy policy</title><style>body{font:16px/1.6 system-ui,sans-serif;max-width:44rem;margin:0 auto;padding:1rem;color:#172b31}nav a{margin-right:1.2rem}a{color:#1d6f7d}table{border-collapse:collapse}td,th{border:1px solid #ccd;padding:.4rem .6rem;text-align:left;vertical-align:top}</style></head><body>
 <nav><a href="index.html">User guide</a> <a href="privacy.html">Privacy policy</a> <a href="support.html">Support</a></nav>
 <h1>Privacy policy: Renewals Register for Jira</h1>
-<p>Last updated: 24 December 2026<br>Provider: CPULab, ul. W. Pytlasińskiego 16/13, 00-777 Warszawa, Poland, NIP 5242535368 (&quot;we&quot;)<br>Contact: <a href="mailto:biuro@cpulab.pl">biuro@cpulab.pl</a></p>
+<p>Last updated: 28 December 2026<br>Provider: CPULab, ul. W. Pytlasińskiego 16/13, 00-777 Warszawa, Poland, NIP 5242535368 (&quot;we&quot;)<br>Contact: <a href="mailto:biuro@cpulab.pl">biuro@cpulab.pl</a></p>
 <p>We, not Atlassian, are responsible for this policy and for the app.</p>
 <h2>Where data is stored</h2>
 <p>The app runs on Atlassian Forge. The data it keeps is stored in Atlassian&#39;s Forge storage, linked to your Jira site. We run no servers of our own, and the app sends no data to any service outside Atlassian. It has no analytics or advertising.</p>
@@ -15,9 +15,9 @@
 </ul>
 <p>Free text fields can contain any information you type. Do not enter passwords, license keys or sensitive personal data.</p>
 <h2>What the app writes to Jira</h2>
-<p>In the project you choose, it creates and updates work items and adds comments. They can contain the item name, dates, vendor, cost, notes and owner as assignee. Jira&#39;s permissions and retention apply to them.</p>
+<p>In the project you choose, it creates and updates work items and adds comments. When you choose <strong>Check now</strong>, the app does this with your Jira account, so Jira shows you as the reporter or author. They can contain the item name, dates, vendor, cost, notes and owner as assignee. Jira&#39;s permissions and retention apply to them.</p>
 <h2>What the app reads from Jira</h2>
-<p>Your permissions, the list of projects and their work types (for Settings), and work items with the app&#39;s own label (to avoid duplicates). When an administrator saves the settings, when someone uses the register and in the daily check, the app also reads the type of the chosen project and, for company-managed projects, its permission scheme, to refuse projects that would open the register to everyone, or to lock the register. The app uses the scopes <code>storage:app</code>, <code>read:jira-work</code>, <code>write:jira-work</code> and <code>report:personal-data</code>.</p>
+<p>Your permissions in the chosen project and for the related work items, the list of projects and their work types (for Settings), and the work items that the app created (to avoid duplicates and to check that they still exist). When an administrator saves the settings, when someone uses the register and in the daily check, the app also reads the type of the chosen project and, for company-managed projects, its permission scheme. It uses them to refuse projects that would open the register to everyone, to lock the register, and to refuse changes when Jira does not show who really has a permission. The app uses the scopes <code>storage:app</code>, <code>read:jira-work</code>, <code>write:jira-work</code> and <code>report:personal-data</code>.</p>
 <h2>Reports about accounts</h2>
 <p>Atlassian requires apps to report which accounts they store. Every 7 days the app sends Atlassian the stored account IDs and, for each, a date showing since when it may have been stored. When Atlassian answers that an account was closed, the app removes its ID from item owners and from the history, which then shows &quot;Former user&quot;. Text that people typed, and work items in Jira, are not changed by this.</p>
 <h2>Logs</h2>
